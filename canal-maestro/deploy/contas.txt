@@ -1,0 +1,34 @@
+# Contas funcionárias do Canal Maestro — CONTA_ID por linha.
+# Fonte: central-de-comando.md, mapa do print do Chrome do Apollo
+# (2026-12-05). O CONTA_ID é o nome do perfil em minúsculas, sem
+# acento e com hífen no lugar do espaço — é o "para"/"de" das
+# mensagens e o "conta" da presença. Não é login nem senha.
+#
+# "maestro" NÃO está nesta lista: o maestro é esta conta e se registra
+# sozinho quando roda o cliente. "apollo" é o próprio Apollo.
+# Contas com X vermelho no print (Evanildo, LA PLATA Lanches, Neuza)
+# NÃO entram aqui — não podem ser usadas.
+apollo
+apollo-la-plata
+dark-trap-radio
+descarga-news
+filosofia-do-codigo
+gold-rmt
+historias-de-7-dias
+macaco-driver
+maquina-de-shitpost
+observador-economico
+passagem-uber-99
+pixdrop
+synthetic-rave
+v5-apollo
+7-days-stories
+philosophy-of-code
+descarga-news-music
+novelinha-flix
+v5-apollo-studio
+v5-estudio-produtora
+turma-do-lorin
+tutorial-das-coisas
+# farm-rmt — a definir: o Apollo ainda vai decidir se o farm fica com
+# conta separada. Descomentar a linha só depois da decisão dele.

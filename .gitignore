@@ -1,0 +1,16 @@
+# Estado local — nunca vai para o Git.
+# (Credencial, token, senha, proxy e sessão ficam só no cofre seguro
+# e no ambiente da conta, nunca em arquivo versionado.)
+
+.env
+*.env
+*.db
+*.db-wal
+*.db-shm
+inbox.jsonl
+mural.cursor
+*.log
+*.vistos
+__pycache__/
+*.pyc
+.DS_Store

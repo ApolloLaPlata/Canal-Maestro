@@ -1,0 +1,52 @@
+# Canal Maestro — unidade systemd para a Oracle
+#
+# Instalar em /etc/systemd/system/canal-maestro.service e depois:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now canal-maestro
+#
+# O servidor NUNCA escuta na internet: só em 127.0.0.1:8765, e o acesso
+# externo passa pelo nginx em https://api.v5apollo.com/canal
+# (ver deploy/nginx-canal.conf). Sem Docker, só Python stdlib.
+#
+# Segredo: o token vem de /etc/canal-maestro/canal.env (modo 600),
+# criado na hora do deploy. NENHUM token aparece neste arquivo.
+# Se o usuário da Oracle não for "ubuntu" (ex.: "opc"), troque a
+# linha User= antes de instalar — ver deploy/DEPLOY.md passo 0.
+
+[Unit]
+Description=Canal Maestro - barramento de mensagens entre o maestro e as contas
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/canal-maestro
+ExecStart=/usr/bin/python3 /opt/canal-maestro/canal_server.py
+Environment=CANAL_HOST=127.0.0.1
+Environment=CANAL_PORT=8765
+Environment=CANAL_DB=/var/lib/canal-maestro/canal.db
+EnvironmentFile=/etc/canal-maestro/canal.env
+StateDirectory=canal-maestro
+UMask=0077
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Endurecimento: o serviço só precisa ouvir em 127.0.0.1 e escrever o
+# banco em /var/lib/canal-maestro. Nada de root, nada de rede externa.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LockPersonality=true
+MemoryMax=256M
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
